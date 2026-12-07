@@ -6,7 +6,7 @@ body:
     id: section
     attributes:
       label: Section
-      description: Section number and title, e.g. "§11. Subnetting and CIDR".
+      description: Section number and title, e.g. "§12. Improved Euler and Runge–Kutta 4".
     validations:
       required: true
   - type: textarea
