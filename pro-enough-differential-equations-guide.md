@@ -180,7 +180,7 @@ Take $y' = t - y$. At $(0, 0)$ the slope is $0$; at $(2, 0)$ it's $2$; at $(0, 2
 
 ![Slope field for y prime equals t minus y, with several solution curves converging onto the dashed line y equals t minus 1](figures/fig01_slope_field.svg)
 
-*Figure 1. The slope field of $y' = t - y$ (gray), five solution curves (blue), and the one through $y(0) = 0$ (green). Every solution is drawn toward the dashed line $y = t - 1$.*
+*Figure 1. The slope field of $y' = t - y$ (gray), several solution curves (blue), and the one through $y(0) = 0$ (green). Every solution is drawn toward the dashed line $y = t - 1$.*
 
 Look at what the picture tells you without any algebra:
 
