@@ -2704,7 +2704,7 @@ Transfer function $G(s) = Y(s)/U(s)$ from rest; impulse response $= \mathcal{L}^
 
 **17.** (a) $x = \cosh t$. (b) $x = (1 + 2t)e^{-2t}$. (c) $x = \sin 2t$.
 
-**18.** $c = 4$. It (critical) settles within 2% first, at about 2.9 s; $c = 1$ takes about 8 s, $c = 10$ about 9.5 s.
+**18.** $c = 4$. It (critical) settles within 2% first, at about 2.9 s; $c = 1$ takes about 7.1 s, $c = 10$ about 9.5 s.
 
 **19.** $\omega_n = 10$, $\zeta = 0.1$, peak amplification about 5.0. Amplitudes: 0.0132, 0.0500, 0.0033.
 
