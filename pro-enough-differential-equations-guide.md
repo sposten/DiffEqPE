@@ -2246,7 +2246,7 @@ $$
 
 Halve $\Delta x$ for more detail and you must cut $\Delta t$ by four. That's stiffness wearing a PDE costume, and the fix is the same: implicit methods (Crank–Nicolson is the classic), or the **method of lines**, where you discretize only in space and hand the resulting big ODE system to `solve_ivp(..., method="BDF")`. For the wave equation the explicit stability rule is the **CFL condition** $c\,\Delta t/\Delta x \le 1$: information can't travel more than one grid cell per step.
 
-![Temperature profiles along a rod at several times, smooth lines for the exact solution and dots for the finite-difference solution; the initial three-humped shape smooths into a single decaying hump](figures/fig15_heat.svg)
+![Temperature profiles along a rod at several times, smooth lines for the exact solution and dots for the finite-difference solution; the initial two-humped shape smooths into a single decaying hump](figures/fig15_heat.svg)
 
 *Figure 15. Heat equation: exact solution (lines) and finite differences with $r = 0.4$ (dots).*
 
