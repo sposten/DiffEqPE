@@ -2141,7 +2141,7 @@ t = 40   separation = 2.0e+01
 
 The gap grows roughly exponentially until it's as large as the attractor itself. By $t = 40$ the two runs have nothing to do with each other, even though the equations are completely deterministic. This is **chaos**: deterministic rules, practically unpredictable long-term behavior. Since you can never measure the initial state perfectly, there's a horizon beyond which prediction is impossible. That's the fundamental reason weather forecasts lose skill after a week or two.
 
-![Left: the Lorenz butterfly, a trajectory looping around two lobes. Right: x versus time for two runs that start 1e-8 apart, overlapping at first and then diverging completely after about t equals 25](figures/fig14_lorenz.svg)
+![Left: the Lorenz butterfly, a trajectory looping around two lobes. Right: x versus time for two runs that start 1e-8 apart, overlapping at first and then diverging completely after about t equals 33](figures/fig14_lorenz.svg)
 
 *Figure 14. The Lorenz attractor and two nearly identical starts that diverge.*
 
