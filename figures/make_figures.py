@@ -126,7 +126,9 @@ def numerics():
         err = [abs(meth(f, 1.0, 1.0, h) - np.e) for h in hs]
         ax.loglog(hs, err, "o-", color=col, label=lab, ms=4)
     ax.set_xlabel("step size h"); ax.set_ylabel("error at t = 1")
-    ax.legend(fontsize=8.5, loc="lower right")
+    ax.set_ylim(3e-13, 1.5)
+    ax.legend(fontsize=8.0, loc="lower right", handlelength=1.4, frameon=True,
+              facecolor="white", framealpha=0.92, edgecolor="none")
     # stability: y' = -20 y
     lam = 20
     for h, col, lab in [(0.04, GREEN, "h = 0.04 (stable)"), (0.11, RED, "h = 0.11 (unstable)")]:
@@ -136,7 +138,8 @@ def numerics():
     tt = np.linspace(0, 1, 200)
     ax2.plot(tt, np.exp(-lam * tt), color=INK, lw=1.2, label="exact")
     ax2.set_ylim(-3, 3); ax2.set_xlabel("t"); ax2.set_ylabel("y")
-    ax2.legend(fontsize=8.5, loc="lower left")
+    ax2.legend(fontsize=8.2, loc="lower left", frameon=True,
+               facecolor="white", framealpha=0.92, edgecolor="none")
     save(fig, "fig03_numerics")
 
 
@@ -311,19 +314,21 @@ def tradeoff():
     a0, d0 = qc_metrics(CS)
     fig, ax = plt.subplots(figsize=(6.5, 3.6))
     cvals = [400, 600, 800, 1000, 1500, 2000, 2500, 3000, 4000, 5000]
+    offsets = {400: (6, 2), 1000: (6, 4), 1500: (8, 5), 2500: (-12, -13), 5000: (-28, 7)}
     for ks, col in [(14_000, GREEN), (20_000, BLUE), (30_000, RED)]:
         pts = np.array([qc_metrics(c, ks) for c in cvals])
         ax.plot(100 * pts[:, 0] / a0, 100 * pts[:, 1] / d0, "o-", color=col, ms=4, lw=1.6,
                 label=f"k_s = {ks:,} N/m")
         if ks == 20_000:
             for c, (x, y) in zip(cvals, pts):
-                if c in (400, 1000, 1500, 2500, 5000):
-                    ax.annotate(f"c_s={c}", (100 * x / a0, 100 * y / d0), (6, 4), textcoords="offset points",
+                if c in offsets:
+                    ax.annotate(f"c_s={c}", (100 * x / a0, 100 * y / d0), offsets[c], textcoords="offset points",
                                 fontsize=8)
     ax.plot(100, 100, "*", color=INK, ms=14)
+    ax.set_xlim(72, 172); ax.set_ylim(86, 182)
     ax.set_xlabel("body acceleration, % of baseline  (lower = comfier)")
     ax.set_ylabel("tire load variation, % of baseline\n(lower = more grip)")
-    ax.legend(loc="upper right")
+    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.56))
     save(fig, "fig10_tradeoff")
 
 
@@ -395,7 +400,8 @@ def populations():
                     [10, 5], t_eval=t, rtol=1e-9, atol=1e-9)
     ax.plot(t, sol.y[0], color=BLUE, label="prey x")
     ax.plot(t, sol.y[1], color=RED, label="predators y")
-    ax.set_xlabel("t"); ax.set_ylabel("population"); ax.legend(fontsize=8.5, loc="upper right")
+    ax.set_ylim(0, 50)
+    ax.set_xlabel("t"); ax.set_ylabel("population"); ax.legend(fontsize=8.5, loc="upper right", ncol=2)
     ax.set_title("Lotka-Volterra", fontsize=10)
     N, beta, gamma = 1000.0, 0.3, 0.1
     t = np.linspace(0, 160, 800)
@@ -422,8 +428,8 @@ def lorenz():
     ax.set_xlabel("x"); ax.set_ylabel("z"); ax.set_title("The butterfly (x vs z)", fontsize=10)
     ax2.plot(t, a.y[0], color=BLUE, lw=1.0, label="x(0) = 1")
     ax2.plot(t, b.y[0], color=RED, lw=1.0, ls="--", label="x(0) = 1 + 1e-8")
-    ax2.set_xlim(0, 40); ax2.set_xlabel("t"); ax2.set_ylabel("x")
-    ax2.legend(fontsize=8, loc="lower left"); ax2.set_title("Same rules, tiny nudge", fontsize=10)
+    ax2.set_xlim(0, 40); ax2.set_ylim(-20, 26); ax2.set_xlabel("t"); ax2.set_ylabel("x")
+    ax2.legend(fontsize=8, loc="upper right", ncol=2); ax2.set_title("Same rules, tiny nudge", fontsize=10)
     save(fig, "fig14_lorenz")
 
 
