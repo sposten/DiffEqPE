@@ -2429,7 +2429,7 @@ Transfer function $G(s) = Y(s)/U(s)$ from rest; impulse response $= \mathcal{L}^
 | :--- | :--- | :--- | :--- |
 | Euler | $y + hf(t, y)$ | 1 | stable on $y' = -\lambda y$ if $h < 2/\lambda$ |
 | Improved Euler (Heun) | average of start and end slopes | 2 | |
-| RK4 | $\tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ | 4 | the classic |
+| RK4 | $y + \tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ | 4 | the classic |
 | Backward Euler | $y + hf(t_{n+1}, y_{n+1})$ | 1 | implicit, no stability limit on decay |
 | Heat FTCS | $u_i + r(u_{i+1} - 2u_i + u_{i-1})$ | | stable if $r = \alpha\Delta t/\Delta x^2 \le 1/2$ |
 | Wave explicit | | | CFL: $c\Delta t/\Delta x \le 1$ |
