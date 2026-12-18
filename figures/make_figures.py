@@ -199,7 +199,7 @@ def spring(ax, x, y0, y1, w=0.12, n=6, color=INK):
 
 def damper(ax, x, y0, y1, w=0.1, color=INK):
     m = (y0 + y1) / 2
-    ax.plot([x, x], [y0, m - 0.05], color=color, lw=1.8)
+    ax.plot([x, x], [y0, m - 0.12], color=color, lw=1.8)
     ax.plot([x - w, x - w, x + w, x + w], [m + 0.12, m - 0.12, m - 0.12, m + 0.12], color=color, lw=1.8)
     ax.plot([x - w * 0.7, x + w * 0.7], [m + 0.02, m + 0.02], color=color, lw=2.5)
     ax.plot([x, x], [m + 0.02, y1], color=color, lw=1.8)
@@ -214,7 +214,7 @@ def quarter_car():
     # tire spring
     spring(ax, 0.1, 0.05, 0.75, color=INK)
     ax.text(0.32, 0.38, "k_t (tire)", va="center")
-    ax.add_patch(Rectangle((-0.45, 0.75), 1.1, 0.45, fc="#dbeafe", ec=BLUE, lw=2))
+    ax.add_patch(Rectangle((-0.70, 0.75), 1.6, 0.45, fc="#dbeafe", ec=BLUE, lw=2))
     ax.text(0.1, 0.975, "m_u (wheel, hub, brake)", ha="center", va="center", fontsize=9.5)
     # suspension
     spring(ax, -0.15, 1.2, 2.0)
